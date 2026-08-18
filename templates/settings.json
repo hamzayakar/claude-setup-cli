@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)", "Bash(find:*)", "Bash(cat:*)", "Bash(grep:*)", "Bash(mkdir:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git fetch:*)",
+      "Read(cwd/**)", "Edit(cwd/**)"
+    ],
+    "deny": [
+      "Bash(git commit*)", "Bash(git push*)", "Bash(git add*)", "Bash(git rebase*)",
+      "Bash(git merge*)", "Bash(git reset*)", "Bash(git checkout --*)", "Bash(git clean*)",
+      "Bash(git branch -D*)", "Read(.env)", "Read(**/.env)",
+      "Read(//root/.claude/.credentials.json)", "Read(//root/.claude/settings.json)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "chmod -R g+rwX /root/.claude/projects/-workspace /root/.claude/paste-cache /root/.claude/file-history 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+name: {{PROJECT_NAME}}
+
+services:
+  claude:
+    build: .
+    image: {{PROJECT_NAME}}-claude:latest
+    container_name: {{CONTAINER_NAME}}
+    working_dir: /workspace
+    volumes:
+      - {{REPO_DIR}}:/workspace
+      - claude-home:/root/.claude
+      - claude-json-state:/root/claude-state
+      - {{CONFIG_DIR}}/CLAUDE.md:/root/.claude/CLAUDE.md
+      - {{CONFIG_DIR}}/settings.json:/root/.claude/settings.json
+      - {{MEMORY_SESSIONS_DIR}}:/root/.claude/projects/-workspace
+      {{INTERNALS_MOUNT}}
+      {{WIKI_MOUNT}}
+    stdin_open: true
+    tty: true
+
+volumes:
+  claude-home:
+  claude-json-state:
